@@ -43,18 +43,24 @@
 
   a { color: inherit; text-decoration: none; }
 
+  /* ===== 鼠标特效 Canvas 层 ===== */
+  #effect-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none; /* 关键：保证不影响鼠标点击网页元素 */
+    z-index: 9998; /* 在颗粒纹理之下，但在网页内容之上 */
+  }
+
   /* ===== 物理遮挡 Netlify 徽章 ===== */
-  /* 右下角盖一块纯黑方块，因为网站背景是纯黑的，肉眼看不出来 */
   body::after {
     content: "";
     position: fixed;
-    bottom: 0;
-    right: 0;
-    width: 200px;
-    height: 80px;
-    background-color: var(--bg); /* 与网站背景色一致 */
-    z-index: 2147483647; /* 网页能支持的最大层级 */
-    pointer-events: none; /* 不阻挡用户点击这块区域的其他东西 */
+    bottom: 0; right: 0;
+    width: 200px; height: 80px;
+    background-color: var(--bg);
+    z-index: 2147483647;
+    pointer-events: none;
   }
 
   /* 常规隐藏 */
@@ -88,7 +94,7 @@
     .nav { padding: 14px 20px; }
     .nav__links { gap: 16px; font-size: 10px; letter-spacing: 0.08em; }
     .nav__mark { font-size: 12px; letter-spacing: 0.1em; }
-    body::after { width: 150px; height: 60px; } /* 手机端稍微缩小遮挡面积 */
+    body::after { width: 150px; height: 60px; }
   }
 
   /* ===== 首屏 ===== */
@@ -234,6 +240,9 @@
 </style>
 </head>
 <body>
+
+<!-- 鼠标特效画布 -->
+<canvas id="effect-canvas"></canvas>
 
 <nav class="nav">
   <div class="nav__mark">草東沒有派對</div>
@@ -394,7 +403,7 @@
 </footer>
 
 <script>
-  // 1. 滚动入场动画
+  // ===== 1. 滚动入场动画 =====
   (function () {
     var reveals = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) {
@@ -412,9 +421,8 @@
     reveals.forEach(function (el) { io.observe(el); });
   })();
 
-  // 2. 终极监控：只要页面里出现 netlify 相关的标签，立刻物理删除
+  // ===== 2. 暴力移除 Netlify 徽章 =====
   const killNetlifyBadge = () => {
-    // 查找所有 a 标签和 div 标签
     document.querySelectorAll('a, div, iframe').forEach(el => {
       if (
         (el.href && el.href.includes('netlify.com')) || 
@@ -425,14 +433,134 @@
       }
     });
   };
-
-  // 页面加载完毕后开始监控整个 DOM 树
   window.addEventListener('DOMContentLoaded', () => {
     killNetlifyBadge();
-    // 监听整个 html 标签内部的变化
     const observer = new MutationObserver(killNetlifyBadge);
     observer.observe(document.documentElement, { childList: true, subtree: true });
   });
+
+  // ===== 3. 荒原灰烬鼠标特效 =====
+  (function() {
+    const canvas = document.getElementById('effect-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    let width, height;
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const particles = [];
+    const words = ['烂泥', '山海', '大风吹', '哭啊', '一二三', '跳', '杀了它', '拜托你了', '丑'];
+    
+    // 随机颜色（灰白、暗红、深灰）
+    function getRandomColor() {
+      const colors = ['#d4d0c4', '#9a9a8a', '#6a6a6a', '#8b2a2a'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    class Particle {
+      constructor(x, y, isExplosion = false) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = isExplosion ? (Math.random() - 0.5) * 8 : (Math.random() - 0.5) * 2;
+        this.speedY = isExplosion ? (Math.random() - 0.5) * 8 : (Math.random() - 0.5) * 2 - 1;
+        this.color = getRandomColor();
+        this.alpha = 1;
+        this.decay = isExplosion ? 0.02 + Math.random() * 0.03 : 0.015;
+        this.isText = false;
+      }
+      
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        // 加上一点重力和风力
+        this.speedY += 0.05; 
+        this.speedX += 0.02; 
+        this.alpha -= this.decay;
+      }
+      
+      draw() {
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    class TextParticle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.text = words[Math.floor(Math.random() * words.length)];
+        this.size = Math.random() * 10 + 12;
+        this.speedX = (Math.random() - 0.5) * 2;
+        this.speedY = -1 - Math.random() * 2; // 向上飘
+        this.color = '#d4d0c4';
+        this.alpha = 1;
+        this.decay = 0.01;
+        this.isText = true;
+      }
+      
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.alpha -= this.decay;
+      }
+      
+      draw() {
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.fillStyle = this.color;
+        ctx.font = `${this.size}px "Songti SC", "SimSun", serif`;
+        ctx.fillText(this.text, this.x, this.y);
+      }
+    }
+
+    // 鼠标移动时产生少量尘埃
+    let lastTime = 0;
+    window.addEventListener('mousemove', (e) => {
+      const now = Date.now();
+      if (now - lastTime > 30) { // 节流，防止卡顿
+        for (let i = 0; i < 2; i++) {
+          particles.push(new Particle(e.clientX, e.clientY, false));
+        }
+        lastTime = now;
+      }
+    });
+
+    // 鼠标点击时爆炸出大量粒子和文字
+    window.addEventListener('mousedown', (e) => {
+      // 产生 20 个爆炸粒子
+      for (let i = 0; i < 20; i++) {
+        particles.push(new Particle(e.clientX, e.clientY, true));
+      }
+      // 产生 1 个文字特效
+      particles.push(new TextParticle(e.clientX, e.clientY));
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.update();
+        p.draw();
+        
+        // 如果透明度归零，移除该粒子
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+      
+      requestAnimationFrame(animate);
+    }
+    
+    animate();
+  })();
 </script>
 </body>
 </html>

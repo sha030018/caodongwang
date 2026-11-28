@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>草东没有派对 · No Party For Cao Dong</title>
-<!-- 建议加一段简短的 description 利于 SEO -->
 <meta name="description" content="草东没有派对（No Party For Cao Dong）非官方粉丝页面，收录乐队档案、专辑作品、经典歌词与成员信息。">
 <style>
-  /* （CSS 样式保持原样，未做改动） */
   :root {
     --bg: #0c0c0c;
     --surface: #141414;
@@ -81,7 +79,6 @@
     position: relative;
     border-bottom: 1px solid var(--line);
     overflow: hidden;
-    /* 👇 这里是部署时的关键点：相对路径 👇 */
     background-image: url('bg.jpg'); 
     background-size: cover;
     background-position: center 40%;
@@ -156,11 +153,25 @@
   .album__note { font-size: 13px; color: var(--muted); margin: 10px 0 22px; line-height: 1.9; max-width: 640px; }
   .album__note em { font-style: normal; color: var(--accent); }
 
+  /* ===== 曲目列表 ===== */
   .tracks { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px 32px; }
-  .tracks li { display: flex; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(42,42,42,0.5); font-size: 14px; transition: color 0.2s; }
-  .tracks li:hover { color: var(--highlight); }
+  .tracks li { border-bottom: 1px solid rgba(42,42,42,0.5); padding: 9px 0; }
+  
+  /* 点击网易云跳转的链接样式 */
+  .tracks li a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .tracks li a:hover { color: var(--highlight); }
+
   .tracks li .idx { font-family: var(--font-display); font-size: 12px; color: var(--muted); min-width: 18px; font-variant-numeric: tabular-nums; }
   .tracks li .tname { letter-spacing: 0.03em; }
+  
+  /* 推荐曲目高亮样式 */
   .tracks li.highlight .tname { color: var(--accent); font-weight: 600; }
   .tracks li.highlight .tname::after { content: " ◆"; font-size: 9px; vertical-align: middle; color: var(--muted); }
 
@@ -262,6 +273,8 @@
 <section class="section reveal" id="albums">
   <p class="section__label">Discography</p>
   <h2 class="section__title">作品</h2>
+  
+  <!-- 丑奴儿 -->
   <div class="album">
     <div class="album__head">
       <span class="album__name">丑奴儿</span>
@@ -272,21 +285,22 @@
       专辑名取自辛弃疾词牌。草东借「丑奴儿」做一个反题：大人们总说少年不识愁滋味，可少年的快乐、忧愁与愤怒，同样是认真的。<em>「即使没有人在听，我们也要唱出来。」</em>黑色背景上灰白线条勾出支离破碎的轮廓——那是整张专辑的视觉底色。
     </p>
     <ul class="tracks">
-      <li><span class="idx">01</span><span class="tname">Intro</span></li>
-      <li><span class="idx">02</span><span class="tname">丑</span></li>
-      <li><span class="idx">03</span><span class="tname">烂泥</span></li>
-      <li><span class="idx">04</span><span class="tname">勇敢的人</span></li>
-      <li class="highlight"><span class="idx">05</span><span class="tname">大风吹</span></li>
-      <li><span class="idx">06</span><span class="tname">艾玛</span></li>
-      <li><span class="idx">07</span><span class="tname">等</span></li>
-      <li><span class="idx">08</span><span class="tname">鬼</span></li>
-      <li><span class="idx">09</span><span class="tname">在</span></li>
-      <li class="highlight"><span class="idx">10</span><span class="tname">山海</span></li>
-      <li><span class="idx">11</span><span class="tname">我们</span></li>
-      <li><span class="idx">12</span><span class="tname">情歌</span></li>
+      <li><a href="https://music.163.com/song?id=411314655" target="_blank" rel="noopener noreferrer"><span class="idx">01</span><span class="tname">Intro</span></a></li>
+      <li><a href="https://music.163.com/song?id=411314656" target="_blank" rel="noopener noreferrer"><span class="idx">02</span><span class="tname">丑</span></a></li>
+      <li><a href="https://music.163.com/song?id=411314658" target="_blank" rel="noopener noreferrer"><span class="idx">03</span><span class="tname">烂泥</span></a></li>
+      <li><a href="https://music.163.com/song?id=411314660" target="_blank" rel="noopener noreferrer"><span class="idx">04</span><span class="tname">勇敢的人</span></a></li>
+      <li class="highlight"><a href="https://music.163.com/song?id=411314661" target="_blank" rel="noopener noreferrer"><span class="idx">05</span><span class="tname">大风吹</span></a></li>
+      <li><a href="https://music.163.com/song?id=411314662" target="_blank" rel="noopener noreferrer"><span class="idx">06</span><span class="tname">艾玛</span></a></li>
+      <li><a href="https://music.163.com/song?id=411314663" target="_blank" rel="noopener noreferrer"><span class="idx">07</span><span class="tname">等</span></a></li>
+      <li><a href="https://music.163.com/song?id=411314664" target="_blank" rel="noopener noreferrer"><span class="idx">08</span><span class="tname">鬼</span></a></li>
+      <li><a href="https://music.163.com/song?id=411314665" target="_blank" rel="noopener noreferrer"><span class="idx">09</span><span class="tname">在</span></a></li>
+      <li class="highlight"><a href="https://music.163.com/song?id=411314659" target="_blank" rel="noopener noreferrer"><span class="idx">10</span><span class="tname">山海</span></a></li>
+      <li><a href="https://music.163.com/song?id=411314666" target="_blank" rel="noopener noreferrer"><span class="idx">11</span><span class="tname">我们</span></a></li>
+      <li><a href="https://music.163.com/song?id=411314667" target="_blank" rel="noopener noreferrer"><span class="idx">12</span><span class="tname">情歌</span></a></li>
     </ul>
   </div>
 
+  <!-- 瓦合 -->
   <div class="album">
     <div class="album__head">
       <span class="album__name">瓦合</span>
@@ -297,25 +311,26 @@
       「瓦合」出自《史记》——<em>「破瓦相合，虽聚而不齐」</em>。七年之后，草东从少年的愤怒走向更沉、更碎的凝视。实体专辑延续全黑基调，银箔拼贴出难以辨识的平面，碑文般的肃穆感，直白而浓烈地压向感官。〈缸〉里那句「一二三，跳 / 跳进染缸」，成了这张专辑最锋利的入口。
     </p>
     <ul class="tracks">
-      <li><span class="idx">01</span><span class="tname">苦难精算师</span></li>
-      <li class="highlight"><span class="idx">02</span><span class="tname">缸</span></li>
-      <li><span class="idx">03</span><span class="tname">空</span></li>
-      <li><span class="idx">04</span><span class="tname">人洞山</span></li>
-      <li><span class="idx">05</span><span class="tname">孑</span></li>
-      <li><span class="idx">06</span><span class="tname">白日梦</span></li>
-      <li class="highlight"><span class="idx">07</span><span class="tname">床</span></li>
-      <li><span class="idx">08</span><span class="tname">八</span></li>
-      <li><span class="idx">09</span><span class="tname">老张</span></li>
+      <li><a href="https://music.163.com/song?id=2035279716" target="_blank" rel="noopener noreferrer"><span class="idx">01</span><span class="tname">苦难精算师</span></a></li>
+      <li class="highlight"><a href="https://music.163.com/song?id=2035279717" target="_blank" rel="noopener noreferrer"><span class="idx">02</span><span class="tname">缸</span></a></li>
+      <li><a href="https://music.163.com/song?id=2035279718" target="_blank" rel="noopener noreferrer"><span class="idx">03</span><span class="tname">空</span></a></li>
+      <li><a href="https://music.163.com/song?id=2035279719" target="_blank" rel="noopener noreferrer"><span class="idx">04</span><span class="tname">人洞山</span></a></li>
+      <li><a href="https://music.163.com/song?id=2035279720" target="_blank" rel="noopener noreferrer"><span class="idx">05</span><span class="tname">孑</span></a></li>
+      <li><a href="https://music.163.com/song?id=2035279721" target="_blank" rel="noopener noreferrer"><span class="idx">06</span><span class="tname">白日梦</span></a></li>
+      <li class="highlight"><a href="https://music.163.com/song?id=2035279723" target="_blank" rel="noopener noreferrer"><span class="idx">07</span><span class="tname">床</span></a></li>
+      <li><a href="https://music.163.com/song?id=2035279724" target="_blank" rel="noopener noreferrer"><span class="idx">08</span><span class="tname">八</span></a></li>
+      <li><a href="https://music.163.com/song?id=2035279725" target="_blank" rel="noopener noreferrer"><span class="idx">09</span><span class="tname">老张</span></a></li>
     </ul>
   </div>
 
+  <!-- 还愿 -->
   <div class="album">
     <div class="album__head">
       <span class="album__name">还愿</span>
       <span class="album__year">2019 · 游戏原声带</span>
     </div>
     <p class="album__note">
-      为台湾恐怖游戏《还愿》打造的同名主题曲与原声带。草东用民俗乐器混合日常拟音，敲出 1980 年代台湾的压抑与不安。主题曲〈还愿〉是整张原声带里唯一的演唱曲目，也是草东在《丑奴儿》与《瓦合》之间留下的唯一一道暗门。
+      为台湾恐怖游戏<a href="https://music.163.com/#/search/m/?s=%E8%BF%98%E6%84%BF%20%E8%8D%89%E4%B8%9C&type=1" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">《还愿》</a>打造的同名主题曲与原声带。草东用民俗乐器混合日常拟音，敲出 1980 年代台湾的压抑与不安。主题曲〈还愿〉是整张原声带里唯一的演唱曲目，也是草东在《丑奴儿》与《瓦合》之间留下的唯一一道暗门。
     </p>
   </div>
 </section>

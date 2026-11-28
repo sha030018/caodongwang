@@ -394,3 +394,12 @@
 </script>
 </body>
 </html>
+/* 强制隐藏 Netlify 徽章 */
+#netlify-badge,
+a[href*="netlify.com"][class*="badge"],
+div[class*="netlify-badge"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

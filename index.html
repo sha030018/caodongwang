@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>草东没有派对 · No Party For Cao Dong</title>
+<!-- 建议加一段简短的 description 利于 SEO -->
+<meta name="description" content="草东没有派对（No Party For Cao Dong）非官方粉丝页面，收录乐队档案、专辑作品、经典歌词与成员信息。">
+<style>
+  /* （CSS 样式保持原样，未做改动） */
+  :root {
+    --bg: #0c0c0c;
+    --surface: #141414;
+    --text: #c8c8c8;
+    --muted: #6a6a6a;
+    --accent: #9a9a8a;
+    --line: #2a2a2a;
+    --highlight: #d4d0c4;
+    --font-display: "Times New Roman", "Songti SC", "SimSun", serif;
+    --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.75;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 颗粒纹理 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== 导航 ===== */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(12,12,12,0.6);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(42,42,42,0.6);
+  }
+  .nav__mark { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.18em; color: var(--highlight); }
+  .nav__links { display: flex; gap: 28px; font-size: 12px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+  .nav__links a { transition: color 0.25s; }
+  .nav__links a:hover { color: var(--highlight); }
+
+  @media (max-width: 640px) {
+    .nav { padding: 14px 20px; }
+    .nav__links { gap: 16px; font-size: 10px; letter-spacing: 0.08em; }
+    .nav__mark { font-size: 12px; letter-spacing: 0.1em; }
+  }
+
+  /* ===== 首屏 ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    /* 👇 这里是部署时的关键点：相对路径 👇 */
+    background-image: url('bg.jpg'); 
+    background-size: cover;
+    background-position: center 40%;
+    background-repeat: no-repeat;
+    background-color: #000;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(12,12,12,0.6) 0%, rgba(12,12,12,0.8) 40%, rgba(12,12,12,1) 100%);
+    z-index: 1;
+  }
+
+  .hero > * { position: relative; z-index: 2; }
+
+  .hero__cn {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 9vw, 88px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--highlight);
+    line-height: 1.2;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.9);
+  }
+  .hero__en {
+    margin-top: 18px;
+    font-family: var(--font-display);
+    font-size: clamp(11px, 1.4vw, 14px);
+    letter-spacing: 0.55em;
+    color: #aaa;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(0,0,0,0.9);
+  }
+  .hero__divider { width: 48px; height: 1px; background: var(--line); margin: 34px auto; }
+  .hero__meta { font-size: 12px; color: #999; letter-spacing: 0.2em; line-height: 2.2; text-shadow: 0 2px 15px rgba(0,0,0,1); }
+  .hero__meta span { margin: 0 8px; }
+  .hero__tagline { margin-top: 48px; max-width: 520px; font-size: 13px; color: #888; line-height: 2; letter-spacing: 0.04em; text-shadow: 0 2px 20px rgba(0,0,0,1); }
+  .hero__tagline em { font-style: normal; color: var(--accent); }
+
+  /* ===== 通用 section ===== */
+  .section { max-width: 1080px; margin: 0 auto; padding: 110px 40px; border-bottom: 1px solid var(--line); }
+  .section:last-of-type { border-bottom: none; }
+  .section__label { font-size: 11px; letter-spacing: 0.32em; color: var(--muted); text-transform: uppercase; margin-bottom: 12px; }
+  .section__title { font-family: var(--font-display); font-size: clamp(24px, 3.4vw, 34px); color: var(--highlight); font-weight: 700; letter-spacing: 0.04em; margin-bottom: 52px; line-height: 1.35; }
+
+  @media (max-width: 640px) { .section { padding: 72px 20px; } .section__title { margin-bottom: 36px; } }
+
+  /* ===== 档案 ===== */
+  .archive-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); }
+  .archive-item { padding: 26px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .archive-item:nth-child(odd) { padding-right: 36px; border-right: 1px solid var(--line); }
+  .archive-item:nth-child(even) { padding-left: 36px; }
+  .archive-item__key { font-size: 11px; letter-spacing: 0.18em; color: var(--muted); text-transform: uppercase; }
+  .archive-item__val { font-size: 15px; color: var(--text); line-height: 1.65; }
+  .archive-item__val strong { color: var(--highlight); font-weight: 600; }
+
+  @media (max-width: 640px) {
+    .archive-grid { grid-template-columns: 1fr; }
+    .archive-item:nth-child(odd) { padding-right: 0; border-right: none; }
+    .archive-item:nth-child(even) { padding-left: 0; }
+  }
+
+  /* ===== 专辑 ===== */
+  .album { margin-bottom: 72px; padding-bottom: 56px; border-bottom: 1px dashed var(--line); }
+  .album:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .album__head { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
+  .album__name { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); color: var(--highlight); font-weight: 700; letter-spacing: 0.06em; }
+  .album__year { font-size: 12px; color: var(--muted); letter-spacing: 0.12em; }
+  .album__badge { font-size: 10px; letter-spacing: 0.1em; color: var(--accent); border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; }
+  .album__note { font-size: 13px; color: var(--muted); margin: 10px 0 22px; line-height: 1.9; max-width: 640px; }
+  .album__note em { font-style: normal; color: var(--accent); }
+
+  .tracks { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px 32px; }
+  .tracks li { display: flex; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(42,42,42,0.5); font-size: 14px; transition: color 0.2s; }
+  .tracks li:hover { color: var(--highlight); }
+  .tracks li .idx { font-family: var(--font-display); font-size: 12px; color: var(--muted); min-width: 18px; font-variant-numeric: tabular-nums; }
+  .tracks li .tname { letter-spacing: 0.03em; }
+  .tracks li.highlight .tname { color: var(--accent); font-weight: 600; }
+  .tracks li.highlight .tname::after { content: " ◆"; font-size: 9px; vertical-align: middle; color: var(--muted); }
+
+  /* ===== 语录 ===== */
+  .quotes { display: flex; flex-direction: column; gap: 0; }
+  .quote { padding: 34px 0; border-bottom: 1px solid var(--line); position: relative; }
+  .quote:last-child { border-bottom: none; }
+  .quote__text { font-family: var(--font-display); font-size: clamp(17px, 2.4vw, 23px); line-height: 1.85; color: var(--text); letter-spacing: 0.03em; max-width: 820px; }
+  .quote__text::before { content: "「"; color: var(--muted); margin-right: 2px; }
+  .quote__text::after { content: "」"; color: var(--muted); margin-left: 2px; }
+  .quote__src { margin-top: 14px; font-size: 12px; color: var(--muted); letter-spacing: 0.14em; padding-left: 4px; }
+  .quote__src::before { content: "—— "; }
+
+  /* ===== 成员 ===== */
+  .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .member { background: var(--bg); padding: 28px 24px; transition: background 0.25s; }
+  .member:hover { background: var(--surface); }
+  .member__name { font-family: var(--font-display); font-size: 19px; color: var(--highlight); font-weight: 700; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .member__role { font-size: 12px; color: var(--muted); letter-spacing: 0.12em; }
+  .member__real { margin-top: 14px; font-size: 12px; color: var(--accent); letter-spacing: 0.06em; opacity: 0.8; }
+  .member.past { opacity: 0.55; }
+  .member.past .member__name { font-size: 16px; }
+  .member.past .member__real { color: var(--muted); }
+  .members__sub { font-size: 12px; color: var(--muted); letter-spacing: 0.18em; text-transform: uppercase; margin: 40px 0 16px; }
+
+  /* ===== 页脚 ===== */
+  .footer { text-align: center; padding: 60px 24px 72px; font-size: 11px; color: var(--muted); letter-spacing: 0.18em; line-height: 2.4; }
+  .footer strong { display: block; font-family: var(--font-display); font-size: 14px; letter-spacing: 0.3em; color: var(--accent); margin-bottom: 8px; }
+
+  /* 滚动入场 */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__mark">草東沒有派對</div>
+  <div class="nav__links">
+    <a href="#archive">档案</a>
+    <a href="#albums">作品</a>
+    <a href="#quotes">语录</a>
+    <a href="#members">成员</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1 class="hero__cn">草东没有派对</h1>
+  <p class="hero__en">No Party For Cao Dong</p>
+  <div class="hero__divider"></div>
+  <p class="hero__meta">
+    台湾独立摇滚乐团 <span>·</span> 2012 年成军 <span>·</span> 台北阳明山草东街
+  </p>
+  <p class="hero__tagline">
+    他们替一代人唱出那句说不出口的话。<br>
+    <em>「我想要说的，前人们都说过了。我想要做的，有钱人都做过了。」</em>
+  </p>
+</header>
+
+<section class="section reveal" id="archive">
+  <p class="section__label">Archive</p>
+  <h2 class="section__title">乐队档案</h2>
+  <div class="archive-grid">
+    <div class="archive-item">
+      <span class="archive-item__key">原名</span>
+      <span class="archive-item__val">草东街派对<br><span style="font-size:12px;color:var(--muted);">最早曾用「草东街左转」，后定名草东街派对，2014 年改为现名</span></span>
+    </div>
+    <div class="archive-item">
+      <span class="archive-item__key">成军</span>
+      <span class="archive-item__val"><strong>2012 年 6 月 9 日</strong><br><span style="font-size:12px;color:var(--muted);">团名取自台北阳明山的「草东街」</span></span>
+    </div>
+    <div class="archive-item">
+      <span class="archive-item__key">音乐类型</span>
+      <span class="archive-item__val">另类摇滚 / 独立摇滚 / 后摇滚 / 油渍摇滚</span>
+    </div>
+    <div class="archive-item">
+      <span class="archive-item__key">代表作品</span>
+      <span class="archive-item__val">〈山海〉〈大风吹〉〈烂泥〉〈床〉〈但〉</span>
+    </div>
+    <div class="archive-item">
+      <span class="archive-item__key">核心荣誉</span>
+      <span class="archive-item__val">
+        第 28 届金曲奖 <strong>最佳乐团 / 最佳新人</strong>（《丑奴儿》）<br>
+        第 35 届金曲奖 <strong>年度专辑 / 最佳华语专辑 / 最佳乐团</strong>（《瓦合》）
+      </span>
+    </div>
+    <div class="archive-item">
+      <span class="archive-item__key">风格关键词</span>
+      <span class="archive-item__val">否定美学 · 词曲咬合 · 动静爆破 · 少年认命</span>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="albums">
+  <p class="section__label">Discography</p>
+  <h2 class="section__title">作品</h2>
+  <div class="album">
+    <div class="album__head">
+      <span class="album__name">丑奴儿</span>
+      <span class="album__year">2016 · 首张录音室专辑 · 12 首</span>
+      <span class="album__badge">第 28 届金曲奖最佳乐团</span>
+    </div>
+    <p class="album__note">
+      专辑名取自辛弃疾词牌。草东借「丑奴儿」做一个反题：大人们总说少年不识愁滋味，可少年的快乐、忧愁与愤怒，同样是认真的。<em>「即使没有人在听，我们也要唱出来。」</em>黑色背景上灰白线条勾出支离破碎的轮廓——那是整张专辑的视觉底色。
+    </p>
+    <ul class="tracks">
+      <li><span class="idx">01</span><span class="tname">Intro</span></li>
+      <li><span class="idx">02</span><span class="tname">丑</span></li>
+      <li><span class="idx">03</span><span class="tname">烂泥</span></li>
+      <li><span class="idx">04</span><span class="tname">勇敢的人</span></li>
+      <li class="highlight"><span class="idx">05</span><span class="tname">大风吹</span></li>
+      <li><span class="idx">06</span><span class="tname">艾玛</span></li>
+      <li><span class="idx">07</span><span class="tname">等</span></li>
+      <li><span class="idx">08</span><span class="tname">鬼</span></li>
+      <li><span class="idx">09</span><span class="tname">在</span></li>
+      <li class="highlight"><span class="idx">10</span><span class="tname">山海</span></li>
+      <li><span class="idx">11</span><span class="tname">我们</span></li>
+      <li><span class="idx">12</span><span class="tname">情歌</span></li>
+    </ul>
+  </div>
+
+  <div class="album">
+    <div class="album__head">
+      <span class="album__name">瓦合</span>
+      <span class="album__year">2023 · 第二张录音室专辑 · 9 首</span>
+      <span class="album__badge">第 35 届金曲奖年度专辑</span>
+    </div>
+    <p class="album__note">
+      「瓦合」出自《史记》——<em>「破瓦相合，虽聚而不齐」</em>。七年之后，草东从少年的愤怒走向更沉、更碎的凝视。实体专辑延续全黑基调，银箔拼贴出难以辨识的平面，碑文般的肃穆感，直白而浓烈地压向感官。〈缸〉里那句「一二三，跳 / 跳进染缸」，成了这张专辑最锋利的入口。
+    </p>
+    <ul class="tracks">
+      <li><span class="idx">01</span><span class="tname">苦难精算师</span></li>
+      <li class="highlight"><span class="idx">02</span><span class="tname">缸</span></li>
+      <li><span class="idx">03</span><span class="tname">空</span></li>
+      <li><span class="idx">04</span><span class="tname">人洞山</span></li>
+      <li><span class="idx">05</span><span class="tname">孑</span></li>
+      <li><span class="idx">06</span><span class="tname">白日梦</span></li>
+      <li class="highlight"><span class="idx">07</span><span class="tname">床</span></li>
+      <li><span class="idx">08</span><span class="tname">八</span></li>
+      <li><span class="idx">09</span><span class="tname">老张</span></li>
+    </ul>
+  </div>
+
+  <div class="album">
+    <div class="album__head">
+      <span class="album__name">还愿</span>
+      <span class="album__year">2019 · 游戏原声带</span>
+    </div>
+    <p class="album__note">
+      为台湾恐怖游戏《还愿》打造的同名主题曲与原声带。草东用民俗乐器混合日常拟音，敲出 1980 年代台湾的压抑与不安。主题曲〈还愿〉是整张原声带里唯一的演唱曲目，也是草东在《丑奴儿》与《瓦合》之间留下的唯一一道暗门。
+    </p>
+  </div>
+</section>
+
+<section class="section reveal" id="quotes">
+  <p class="section__label">Words</p>
+  <h2 class="section__title">唱出来的话</h2>
+  <div class="quotes">
+    <div class="quote"><p class="quote__text">大风吹着谁　谁就倒霉 / 每个人都想当鬼 / 都一样的下贱</p><p class="quote__src">大风吹 · 丑奴儿</p></div>
+    <div class="quote"><p class="quote__text">哭啊　喊啊 / 叫你妈妈带你去买玩具啊 / 快　快拿到学校炫耀吧 / 孩子　交点朋友吧</p><p class="quote__src">大风吹 · 丑奴儿</p></div>
+    <div class="quote"><p class="quote__text">他明白　他明白　我给不起 / 于是转身向山里走去 / 他明白　他明白　我给不起 / 于是转身向大海走去</p><p class="quote__src">山海 · 丑奴儿</p></div>
+    <div class="quote"><p class="quote__text">我想要说的　前人们都说过了 / 我想要做的　有钱人都做过了 / 我想要的公平都是不公们虚构的</p><p class="quote__src">烂泥 · 丑奴儿</p></div>
+    <div class="quote"><p class="quote__text">杀了它　顺便杀了我 / 拜托你了</p><p class="quote__src">情歌 · 丑奴儿</p></div>
+    <div class="quote"><p class="quote__text">一二三　跳 / 跳进染缸 / 看谁先游向欲望</p><p class="quote__src">缸 · 瓦合</p></div>
+    <div class="quote"><p class="quote__text">看着窗外的光 / 分不清是路灯还是太阳 / 仔细搜索着自己的身体 / 试着找出一道合理的伤</p><p class="quote__src">床 · 瓦合</p></div>
+    <div class="quote"><p class="quote__text">在成人之前真想先成为自己</p><p class="quote__src">瓦合时期现场 / 采访语录</p></div>
+  </div>
+</section>
+
+<section class="section reveal" id="members">
+  <p class="section__label">Lineup</p>
+  <h2 class="section__title">成员</h2>
+  <div class="members">
+    <div class="member"><div class="member__name">巫堵</div><div class="member__role">主唱 / 吉他</div><div class="member__real">林耕佑</div></div>
+    <div class="member"><div class="member__name">筑筑</div><div class="member__role">吉他</div><div class="member__real">詹为筑</div></div>
+    <div class="member"><div class="member__name">鸟人</div><div class="member__role">鼓手</div><div class="member__real">黄士玮</div></div>
+    <div class="member"><div class="member__name">Dennis</div><div class="member__role">贝斯</div><div class="member__real">张皓棠</div></div>
+  </div>
+  <p class="members__sub">已离开 / 曾参与</p>
+  <div class="members">
+    <div class="member past"><div class="member__name">世暄</div><div class="member__role">贝斯</div><div class="member__real">杨世暄</div></div>
+    <div class="member past"><div class="member__name">凡凡</div><div class="member__role">鼓手</div><div class="member__real">蔡忆凡 · 1995—2021</div></div>
+    <div class="member past"><div class="member__name">刘立</div><div class="member__role">鼓手 / 导演</div><div class="member__real">首支 MV〈山海〉导演</div></div>
+    <div class="member past"><div class="member__name">Sam</div><div class="member__role">贝斯</div><div class="member__real">郑敬儒</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>草東沒有派對</strong>
+  No Party For Cao Dong<br>
+  本站为粉丝向非官方页面 · 内容整理自公开资料
+</footer>
+
+<script>
+  (function () {
+    var reveals = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      reveals.forEach(function (el) { el.classList.add("visible"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
